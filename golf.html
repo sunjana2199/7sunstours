@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7sunstours — Golf Events & Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://tally.so/widgets/embed.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-pill">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">⛳</span>
+        <span>7sunstours</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#destinations">Destinations</a></li>
+        <li><a href="golf.html" class="nav-current">Golf Packages</a></li>
+      </ul>
+      <button class="btn-primary" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book Now</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-announce">
+      <span>New events added weekly — 40+ countries covered</span>
+      <a href="#events">Browse now →</a>
+    </div>
+    <h1 class="hero-title">
+      The easiest way to book<br />a golf event anywhere
+    </h1>
+    <p class="hero-subtitle">
+      Browse tournaments, pro-ams, and golf getaways around the world.
+      We handle flights, lodging, and tee times — you just show up.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book a Package</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>120+</strong><span>Events This Year</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>40+</strong><span>Countries</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>8,000+</strong><span>Happy Golfers</span></div>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-label"><span>Your events</span><span class="preview-label-right">✦ curated packages</span></div>
+      <div class="preview-window">
+        <div class="preview-chrome"><span></span><span></span><span></span></div>
+        <div class="preview-body">
+          <div class="preview-row preview-row-head">
+            <span>Event</span><span class="pr-hide-mobile">Location</span><span>Date</span><span>From</span><span></span>
+          </div>
+          <div class="preview-row">
+            <span class="pr-title">The Masters Tournament</span>
+            <span class="pr-hide-mobile">🇺🇸 Augusta, GA</span>
+            <span>Apr 6–13</span>
+            <span class="pr-price">$799</span>
+            <span><button class="pr-btn" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book</button></span>
+          </div>
+          <div class="preview-row preview-row-hl">
+            <span class="pr-title">The Open Championship</span>
+            <span class="pr-hide-mobile">🇬🇧 St Andrews</span>
+            <span>Jul 14–20</span>
+            <span class="pr-price">$1,099</span>
+            <span><button class="pr-btn" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book</button></span>
+          </div>
+          <div class="preview-row">
+            <span class="pr-title">Pebble Beach Getaway</span>
+            <span class="pr-hide-mobile">🇺🇸 Pebble Beach</span>
+            <span>May 10–14</span>
+            <span class="pr-price">$2,499</span>
+            <span><button class="pr-btn" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book</button></span>
+          </div>
+          <div class="preview-row">
+            <span class="pr-title">DP World Championship</span>
+            <span class="pr-hide-mobile">🇦🇪 Dubai, UAE</span>
+            <span>Nov 19–22</span>
+            <span class="pr-price">$1,299</span>
+            <span><button class="pr-btn" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book</button></span>
+          </div>
+          <div class="preview-more">+ 16 more events worldwide <a href="#events">View all →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD EVENTS TABLE -->
+  <section class="section section-cream" id="events">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Global Schedule</div>
+        <h2>All Events Around the World</h2>
+        <p>Every golf event on our radar — filter by location to find what's near you.</p>
+      </div>
+
+      <div class="table-controls">
+        <div class="table-search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="tableSearch"
+            placeholder="Search events..."
+            oninput="renderTable()"
+          />
+        </div>
+        <div class="table-filters">
+          <select id="regionFilter" onchange="renderTable()">
+            <option value="">All Regions</option>
+            <option value="USA">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="Oceania">Oceania</option>
+            <option value="Middle East">Middle East</option>
+          </select>
+          <select id="typeFilter" onchange="renderTable()">
+            <option value="">All Types</option>
+            <option value="Major">Major</option>
+            <option value="PGA Tour">PGA Tour</option>
+            <option value="DP World Tour">DP World Tour</option>
+            <option value="Amateur">Amateur</option>
+            <option value="Golf Getaway">Golf Getaway</option>
+          </select>
+          <select id="sortFilter" onchange="renderTable()">
+            <option value="date">Sort: Date</option>
+            <option value="price-asc">Sort: Price ↑</option>
+            <option value="price-desc">Sort: Price ↓</option>
+            <option value="name">Sort: Name A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-summary" id="tableSummary"></div>
+
+      <div class="table-wrap">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Venue / City</th>
+              <th>Country</th>
+              <th>Region</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>From</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="eventsTableBody"></tbody>
+        </table>
+        <div class="table-empty" id="tableEmpty" style="display:none">
+          No events match your filters. Try adjusting your search.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2>How it works</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <p class="how-card-text">Browse our live feed of events, then <span class="how-highlight">⛳ pick your tournament</span> from 120+ worldwide</p>
+          <div class="how-mock">
+            <div class="mock-chrome"><span></span><span></span><span></span></div>
+            <div class="how-mock-body">
+              <div class="hmb-row hmb-head"><span>Event</span><span>Location</span><span>Date</span></div>
+              <div class="hmb-row"><span class="hmb-title">The Masters</span><span>Augusta, GA 🇺🇸</span><span>Apr 6</span></div>
+              <div class="hmb-row hmb-hl"><span class="hmb-title">The Open</span><span>St Andrews 🇬🇧</span><span>Jul 14</span></div>
+              <div class="hmb-row"><span class="hmb-title">Ryder Cup</span><span>Bethpage, NY 🇺🇸</span><span>Sep 25</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="how-card">
+          <p class="how-card-text">We <span class="how-highlight">✦ handle everything</span> — flights, hotel, tee times, and concierge on-site</p>
+          <div class="how-mock">
+            <div class="mock-chrome"><span></span><span></span><span></span></div>
+            <div class="how-mock-body how-mock-pkg">
+              <div class="pkg-item"><div class="pkg-icon">✈️</div><div><strong>Flights</strong><br/><span>Round-trip included</span></div></div>
+              <div class="pkg-item"><div class="pkg-icon">🏨</div><div><strong>Hotel</strong><br/><span>3–7 nights, premium</span></div></div>
+              <div class="pkg-item pkg-hl"><div class="pkg-icon">⛳</div><div><strong>Tee Times</strong><br/><span>Reserved &amp; confirmed</span></div></div>
+              <div class="pkg-item"><div class="pkg-icon">🎟️</div><div><strong>Tickets</strong><br/><span>Event access included</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE: WORLDWIDE -->
+  <section class="feature-section">
+    <div class="container feature-row">
+      <div class="feature-text">
+        <h2>Events on every<br />continent</h2>
+        <p>From Majors in Augusta to getaways in Queenstown — we source and vet golf experiences in 40+ countries so you don't have to.</p>
+        <blockquote class="testimonial">
+          <p>"7sunstours made our Scotland trip effortless. Tee times at Troon, hotel in Edinburgh, and tickets to the Open — all sorted."</p>
+          <cite>— Marcus T., Player Pro member</cite>
+        </blockquote>
+      </div>
+      <div class="feature-visual">
+        <div class="region-grid">
+          <div class="region-card">🇺🇸<span>United States</span><small>8 events</small></div>
+          <div class="region-card region-card-lg">🇬🇧<span>United Kingdom</span><small>5 events</small></div>
+          <div class="region-card">🇦🇪<span>Dubai, UAE</span><small>2 events</small></div>
+          <div class="region-card region-card-lg">🌏<span>Asia Pacific</span><small>4 events</small></div>
+          <div class="region-card">🇵🇹<span>Portugal</span><small>2 events</small></div>
+          <div class="region-card">🇫🇷<span>France</span><small>1 event</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Packages</div>
+        <h2>Choose your experience</h2>
+        <p>Every package is fully curated — from tee time to check-out.</p>
+      </div>
+      <div class="packages-grid">
+        <div class="package-card">
+          <div class="package-tier">Spectator</div>
+          <div class="package-price">from <strong>$499</strong></div>
+          <ul class="package-features">
+            <li>Tournament entry tickets</li>
+            <li>Hotel accommodations (3 nights)</li>
+            <li>Airport transfers</li>
+            <li>Event program &amp; guide</li>
+            <li>Dedicated support</li>
+          </ul>
+          <button class="pkg-btn-outline" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book Now</button>
+        </div>
+        <div class="package-card package-card-featured">
+          <div class="package-badge">Most Popular</div>
+          <div class="package-tier">Player Pro</div>
+          <div class="package-price">from <strong>$1,299</strong></div>
+          <ul class="package-features">
+            <li>Pro-am tee time included</li>
+            <li>Premium hotel (5 nights)</li>
+            <li>Private transfers</li>
+            <li>Exclusive practice round access</li>
+            <li>Caddie lounge access</li>
+            <li>Welcome gift bag</li>
+          </ul>
+          <button class="pkg-btn-primary" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book Now</button>
+        </div>
+        <div class="package-card">
+          <div class="package-tier">VIP Elite</div>
+          <div class="package-price">from <strong>$3,500</strong></div>
+          <ul class="package-features">
+            <li>VIP hospitality suite</li>
+            <li>Luxury resort (7 nights)</li>
+            <li>Private jet options</li>
+            <li>Meet &amp; greet with pros</li>
+            <li>Concierge on-site</li>
+            <li>All meals included</li>
+          </ul>
+          <button class="pkg-btn-outline" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-window">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <div class="cta-body">
+          <h2>Ready for your best<br /><em>golf trip ever?</em></h2>
+          <p>Book a package today. It only takes a few minutes.</p>
+          <div class="cta-btns">
+            <button class="btn-hero" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">Book a Package</button>
+            <a href="#events" class="btn-cta-ghost">Browse events →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" style="margin-bottom:0.5rem">
+          <span class="logo-icon">⛳</span>
+          <span>7sunstours</span>
+        </a>
+        <p>The world's premier golf event booking platform.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Golf</strong>
+          <a href="#events">All Events</a>
+          <a href="#packages">Packages</a>
+          <a href="#how">How It Works</a>
+        </div>
+        <div>
+          <strong>Company</strong>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Refunds</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 7sunstours. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING CALL BUTTON -->
+  <div class="float-call" data-tally-open="dWPe9V" data-tally-layout="modal" data-tally-width="480">
+    <div class="float-call-icon">📞</div>
+    <span>Request a Call</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
